@@ -4,15 +4,11 @@
 
 /* Colores y tipografía de la marca */
 :root {
-  --crema: #f6efe6;
-  --cafe: #2b1d16;
-  --tostado: #8a4b2a;
-  --acento: #d9822b;
-  --suave: #6e5b50;
-  --texto: "Segoe UI", system-ui, sans-serif;
-  --titulos: Georgia, "Times New Roman", serif;
-  --radio: 16px;
-  --ancho: 1100px;
+  --crema: #f4f1fb;   /* fondo */
+  --cafe: #1d1733;    /* texto y bloques oscuros */
+  --tostado: #5b3fd1; /* color de marca */
+  --acento: #ff6b6b;  /* botones y detalles */
+  --suave: #615a78;   /* textos secundarios */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
