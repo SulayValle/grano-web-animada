@@ -1,26 +1,27 @@
 /* ==========================================================
-   animaciones.css · La capa de movimiento
-   Carácter: cálido y pausado, como una cafetería tranquila
+   animaciones.css · Capa de movimiento de Compás
+   Intención: dar ritmo y claridad sin estorbar la lectura
    ========================================================== */
 
 /* ---------- 1. TOKENS DE MOVIMIENTO ---------- */
+/* Centralizan duraciones y curvas para que toda la web comparta el mismo pulso y no se sienta improvisada. */
 :root {
-  --dur-rapida: 160ms;   /* respuesta a hover y pulsaciones */
-  --dur-media: 320ms;    /* subrayados y etiquetas */
-  --dur-lenta: 700ms;    /* entradas y giros de tarjeta */
-  --curva-suave: cubic-bezier(.2, .8, .2, 1);    /* llega frenando */
-  --curva-rebote: cubic-bezier(.34, 1.56, .64, 1); /* pequeño rebote */
+  --dur-rapida: 160ms;
+  --dur-media: 320ms;
+  --dur-lenta: 700ms;
+  --curva-suave: cubic-bezier(.2, .8, .2, 1);
+  --curva-rebote: cubic-bezier(.34, 1.56, .64, 1);
 }
 /* ---------- 2. INTERACCIÓN ---------- */
 
-/* Botones: se elevan al pasar y se hunden al pulsar = feedback */
+/* Confirma al instante que un botón responde al tacto o al clic, evitando dudas sobre si se pulsó. */
 .boton {
   transition: transform var(--dur-rapida) var(--curva-suave),
               box-shadow var(--dur-media) var(--curva-suave);
 }
 .boton:active { transform: scale(.96); }
 
-/* Subrayado del menú que crece desde la izquierda: orienta */
+/* Marca la dirección de lectura en el menú para que el usuario sepa qué opción va a activar. */
 .menu a::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
   background: var(--acento);
@@ -29,16 +30,16 @@
 }
 .menu a:focus-visible::after { transform: scaleX(1); }
 
-/* Foco siempre visible para quien navega con teclado */
+/* Mantiene visible el recorrido por teclado para que nadie pierda el sitio al tabular. */
 :focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; border-radius: 6px; }
 
-/* El hover, solo en dispositivos con ratón (en móvil se queda "pegado") */
+/* Reserva los efectos de ratón a punteros precisos para que en móvil no queden estados bloqueados. */
 @media (hover: hover) {
   .boton:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgb(43 29 22 / .25); }
   .menu a:hover::after { transform: scaleX(1); }
 }
 
-/* Etiqueta flotante: sube y se encoge al escribir (microinteracción) */
+/* Mantiene visible la guía del campo al escribir para no perder el contexto del formulario. */
 .campo { position: relative; display: block; }
 .campo label {
   position: absolute; left: 1rem; top: .85rem; pointer-events: none;
@@ -50,12 +51,12 @@
 .campo input:not(:placeholder-shown) + label { transform: translateY(-.6rem) scale(.75); opacity: .8; }
 /* ---------- 3. ANIMACIONES CON @KEYFRAMES ---------- */
 
-/* Usa "translate" (no "transform") para no pisar el hover del botón */
+/* Acompaña la llegada del contenido con un desplazamiento corto para no tapar el hover del botón. */
 @keyframes aparecer {
   from { opacity: 0; translate: 0 24px; }
 }
 
-/* Entrada escalonada del hero: guía la lectura de arriba abajo */
+/* Jerarquiza la portada escalonando el titular y la llamada a la acción para guiar la mirada. */
 .hero__pre, .hero__titulo, .hero__texto, .hero .boton {
   animation: aparecer var(--dur-lenta) var(--curva-suave) both;
 }
@@ -63,7 +64,7 @@
 .hero__texto  { animation-delay: 240ms; }
 .hero .boton  { animation-delay: 360ms; }
 
-/* Vapor de la taza: decorativo, en bucle y muy sutil */
+/* Aporta atmósfera de estudio con un bucle discreto que no compite con el texto principal. */
 @keyframes vapor {
   0%   { opacity: 0;  transform: translateY(8px) scaleX(1); }
   40%  { opacity: .8; }
@@ -74,14 +75,14 @@
 .vapor:nth-child(3) { animation-delay: 1.6s; }
 /* ---------- 4. TARJETAS 3D ---------- */
 
-/* La tarjeta gira sobre el eje Y; perspective() da la profundidad */
+/* Permite consultar detalles del servicio en el mismo espacio sin abrir ventanas ni saturar la vista. */
 .carta {
   position: relative; background: none; cursor: pointer;
   transform: perspective(900px) rotateY(0);
   transform-style: preserve-3d;
   transition: transform var(--dur-lenta) var(--curva-suave);
 }
-/* Las dos caras, superpuestas; la de atrás no se ve al estar girada */
+/* Evita que el reverso se cuele por transparencia mientras la tarjeta rota. */
 .carta__cara {
   position: absolute; inset: 0;
   display: grid; place-content: center; text-align: center;
@@ -90,13 +91,13 @@
 }
 .carta__dorso { background: var(--cafe); transform: rotateY(180deg); }
 
-/* Gira con el foco (teclado o toque en móvil) y con el ratón */
+/* Garantiza el giro tanto al enfocar con teclado/toque como al pasar el cursor. */
 .carta:focus { transform: perspective(900px) rotateY(180deg); }
 @media (hover: hover) {
   .carta:hover { transform: perspective(900px) rotateY(180deg); }
 }
 /* ---------- 5. APARICIÓN AL HACER SCROLL ---------- */
-/* Solo si el navegador lo soporta; si no, los pasos se ven normales */
+/* Dosifica los pasos del proceso según el avance del scroll, con respaldo directo si falta soporte. */
 @supports (animation-timeline: view()) {
   .paso {
     animation: aparecer linear both;
@@ -106,7 +107,7 @@
 }
 
 /* ---------- 6. MOVIMIENTO REDUCIDO ---------- */
-/* Para quien lo pide en su sistema: sin movimiento y sin decoración en bucle */
+/* Prioriza el confort visual del usuario recortando desplazamientos y bucles cuando el sistema lo pide. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
